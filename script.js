@@ -67,7 +67,7 @@ const PRODUCTS = [
         description: "Aroma intenso con notas de sándalo, ámbar y bergamota. Ideal para ocasiones especiales, como fiestas o cenas elegantes. Para que luzcas increíble ante todos.",
         images: ["imagenes/perfume3.jpg", "imagenes/perfume4.jpg", "imagenes/perfume5.jpg"]
     },
-    {
+/*  {
         id: 9,
         name: "Ramo de Rosas Eternas",
         price: 25.00,
@@ -98,7 +98,7 @@ const PRODUCTS = [
         category: "Birretes",
         description: "Birrete elegante con corona dorada y lazo. Ideal para que en ese día especial se vean como las reinas que son y disfruten de su momento. Disponible en varios colores y con nombres personalizados.",
         images: ["imagenes/birrete4.jpg", "imagenes/birrete5.jpg"]
-    },
+    }, */
     {
         id: 13,
         name: "Bolso de Moda",
@@ -157,8 +157,8 @@ function getCategoryFromURL() {
         'tejido.html': 'Tejido',
         'papeleria.html': 'Papelería',
         'perfumes.html': 'Perfumes',
-        'flores.html': 'Flores',
-        'birretes.html': 'Birretes',
+ //     'flores.html': 'Flores',
+ //     'birretes.html': 'Birretes',
         'bolsos.html': 'Bolsos',
         'llaveros.html': 'Llaveros'
     };

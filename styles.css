@@ -1629,3 +1629,110 @@ h1, h2, h3, h4, .logo-text {
         padding: 7px 32px 7px 12px;
     }
 }
+
+/* ============================================================
+   HEADER RESPONSIVE — Buscador + desplegable de categorías
+   ============================================================ */
+
+/* Botón hamburguesa: oculto en escritorio */
+.nav-toggle-btn {
+    display: none;
+    background: linear-gradient(135deg, var(--rose-light), var(--sky-light));
+    border: 1px solid var(--gold-soft);
+    color: var(--rose-dark);
+    font-size: 1.2rem;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.25s ease;
+    font-family: 'Cinzel', serif;
+    line-height: 1;
+}
+
+.nav-toggle-btn:hover {
+    background: linear-gradient(135deg, var(--rose-medium), var(--gold-soft));
+    color: var(--bg-white);
+    transform: scale(1.05);
+}
+
+/* En móvil: reorganizamos el header en 2 filas:
+   fila 1 → logo + botón + carrito
+   fila 2 → buscador (ancho completo)
+   El nav se vuelve un panel desplegable */
+@media (max-width: 900px) {
+    .header-container {
+        display: grid;
+        grid-template-columns: auto 1fr auto auto;
+        grid-template-areas:
+            "logo  toggle  search  cart";
+        align-items: center;
+        gap: 8px;
+    }
+
+    .logo-container { grid-area: logo; }
+    .nav-toggle-btn { grid-area: toggle; display: flex; }
+    .search-container { grid-area: search; min-width: 0; }
+    .cart-icon-btn { grid-area: cart; }
+
+    /* El nav deja de ser fila y pasa a ser panel colapsable */
+    .category-nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: linear-gradient(135deg, rgba(253,252,255,0.98), rgba(244,248,255,0.98));
+        border: 1px solid var(--gold-soft);
+        border-radius: var(--radius);
+        padding: 8px;
+        margin-top: 4px;
+        box-shadow: var(--shadow);
+        animation: dropdown-fade 0.25s ease;
+    }
+
+    .category-nav.open {
+        display: flex;
+    }
+
+    .category-nav a {
+        width: 100%;
+        text-align: center;
+        padding: 10px 12px;
+        font-size: 0.85rem;
+        border-radius: 10px;
+    }
+
+    /* Ajustes del buscador para que no ocupe toda la fila */
+    .search-container {
+        position: relative;
+        width: 100%;
+    }
+
+    .search-input {
+        width: 100%;
+        padding: 9px 34px 9px 12px;
+        border-radius: 30px;
+        font-size: 0.85rem;
+    }
+
+    .search-clear {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: none;
+        font-size: 1.1rem;
+        color: var(--rose-dark);
+        cursor: pointer;
+    }
+}
+
+@keyframes dropdown-fade {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}

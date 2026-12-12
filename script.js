@@ -523,6 +523,43 @@ if (searchClear) {
     });
 }
 
+// ============================================================
+// DESPLEGABLE DE CATEGORÍAS EN MÓVIL
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+    const navToggle = document.getElementById('nav-toggle-btn');
+    const categoryNav = document.getElementById('category-nav');
+
+    if (!navToggle || !categoryNav) return;
+
+    navToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = categoryNav.classList.toggle('open');
+        navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        navToggle.textContent = isOpen ? '✕' : '☰';
+    });
+
+    // Cerrar al tocar fuera
+    document.addEventListener('click', (e) => {
+        if (categoryNav.classList.contains('open') &&
+            !categoryNav.contains(e.target) &&
+            e.target !== navToggle) {
+            categoryNav.classList.remove('open');
+            navToggle.setAttribute('aria-expanded', 'false');
+            navToggle.textContent = '☰';
+        }
+    });
+
+    // Cerrar al elegir una categoría (en móvil)
+    categoryNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            categoryNav.classList.remove('open');
+            navToggle.setAttribute('aria-expanded', 'false');
+            navToggle.textContent = '☰';
+        });
+    });
+});
+
 // INICIALIZAR
 document.addEventListener('DOMContentLoaded', () => {
     renderCatalog();

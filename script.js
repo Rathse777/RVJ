@@ -524,41 +524,49 @@ if (searchClear) {
 }
 
 // ============================================================
-// DESPLEGABLE DE CATEGORÍAS EN MÓVIL
+// MENÚ DE CATEGORÍAS RESPONSIVE (MÓVIL)
 // ============================================================
-document.addEventListener('DOMContentLoaded', () => {
-    const navToggle = document.getElementById('nav-toggle-btn');
-    const categoryNav = document.getElementById('category-nav');
+const menuToggle = document.getElementById('menu-toggle');
+const categoryNav = document.getElementById('category-nav');
 
-    if (!navToggle || !categoryNav) return;
-
-    navToggle.addEventListener('click', (e) => {
+if (menuToggle && categoryNav) {
+    // Abrir/cerrar al tocar el botón hamburguesa
+    menuToggle.addEventListener('click', (e) => {
         e.stopPropagation();
-        const isOpen = categoryNav.classList.toggle('open');
-        navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        navToggle.textContent = isOpen ? '✕' : '☰';
+        categoryNav.classList.toggle('open');
     });
 
-    // Cerrar al tocar fuera
-    document.addEventListener('click', (e) => {
-        if (categoryNav.classList.contains('open') &&
-            !categoryNav.contains(e.target) &&
-            e.target !== navToggle) {
-            categoryNav.classList.remove('open');
-            navToggle.setAttribute('aria-expanded', 'false');
-            navToggle.textContent = '☰';
-        }
-    });
-
-    // Cerrar al elegir una categoría (en móvil)
+    // Cerrar al tocar una categoría (para que navegue y se cierre)
     categoryNav.querySelectorAll('a').forEach(link => {
         link.addEventListener('click', () => {
             categoryNav.classList.remove('open');
-            navToggle.setAttribute('aria-expanded', 'false');
-            navToggle.textContent = '☰';
         });
     });
-});
+
+    // Cerrar al tocar fuera del menú
+    document.addEventListener('click', (e) => {
+        if (!categoryNav.contains(e.target) && !menuToggle.contains(e.target)) {
+            categoryNav.classList.remove('open');
+        }
+    });
+
+    // Cerrar con la tecla Escape
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            categoryNav.classList.remove('open');
+        }
+    });
+
+    // En móvil, al enfocar la búsqueda, desplegar el menú (opcional)
+    const searchInputEl = document.getElementById('search-input');
+    if (searchInputEl && categoryNav) {
+        searchInputEl.addEventListener('focus', () => {
+            if (window.innerWidth <= 768) {
+                categoryNav.classList.add('open');
+            }
+        });
+    }
+}
 
 // INICIALIZAR
 document.addEventListener('DOMContentLoaded', () => {

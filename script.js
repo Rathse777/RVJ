@@ -526,34 +526,36 @@ if (searchClear) {
 // ============================================================
 // MENÚ DE CATEGORÍAS RESPONSIVE (MÓVIL)
 // ============================================================
-const menuToggle = document.getElementById('menu-toggle');
-const categoryNav = document.getElementById('category-nav');
+const menuToggle = document.getElementById('nav-toggle-btn');
+const categoryNav = document.getElementById('category-nav') || document.querySelector('.category-nav');
 
 if (menuToggle && categoryNav) {
-    // Abrir/cerrar al tocar el botón hamburguesa
+    function setMenuState(isOpen) {
+        categoryNav.classList.toggle('open', isOpen);
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+    }
+
     menuToggle.addEventListener('click', (e) => {
         e.stopPropagation();
-        categoryNav.classList.toggle('open');
+        const willOpen = !categoryNav.classList.contains('open');
+        setMenuState(willOpen);
     });
 
-    // Cerrar al tocar una categoría (para que navegue y se cierre)
     categoryNav.querySelectorAll('a').forEach(link => {
         link.addEventListener('click', () => {
-            categoryNav.classList.remove('open');
+            setMenuState(false);
         });
     });
 
-    // Cerrar al tocar fuera del menú
     document.addEventListener('click', (e) => {
         if (!categoryNav.contains(e.target) && !menuToggle.contains(e.target)) {
-            categoryNav.classList.remove('open');
+            setMenuState(false);
         }
     });
 
-    // Cerrar con la tecla Escape
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-            categoryNav.classList.remove('open');
+            setMenuState(false);
         }
     });
 
